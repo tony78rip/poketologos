@@ -1,0 +1,562 @@
+
+/* =====================================
+   CONTENEUR PRINCIPAL
+===================================== */
+
+.pokedex-container {
+    width: 100%;
+    max-width: 1400px;
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 35px 24px 60px;
+
+    transition:
+        color 0.3s ease,
+        background 0.3s ease;
+}
+
+
+/* =====================================
+   TITRE
+===================================== */
+
+.pokedex-title {
+    text-align: center;
+    font-size: 2.5rem;
+    color: #12365b;
+    margin-bottom: 25px;
+    text-shadow: 0 2px 8px rgba(255, 255, 255, 0.8);
+}
+
+
+/* =====================================
+   SWITCH NORMAL / SHINY
+===================================== */
+
+.mode-switch-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+
+    margin: 0 auto 25px;
+
+    color: #315a7a;
+    font-weight: 700;
+}
+
+.mode-switch-container span {
+    transition: color 0.3s ease;
+}
+
+.mode-switch-container .active-mode {
+    color: #12365b;
+    font-weight: 900;
+}
+
+.mode-switch {
+    position: relative;
+
+    width: 58px;
+    height: 30px;
+    padding: 3px;
+
+    border: 2px solid #303b45;
+    border-radius: 30px;
+
+    background: #a9dfff;
+
+    cursor: pointer;
+
+    transition:
+        background 0.3s ease,
+        border-color 0.3s ease;
+}
+
+.mode-switch-circle {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    border-radius: 50%;
+    background: #ffffff;
+
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+
+    transition: transform 0.3s ease;
+}
+
+.mode-switch.shiny-active {
+    background: #1264a5;
+    border-color: #218bff;
+}
+
+.mode-switch.shiny-active .mode-switch-circle {
+    transform: translateX(27px);
+}
+
+.mode-switch:focus-visible {
+    outline: 3px solid #1764a0;
+    outline-offset: 4px;
+}
+
+
+/* =====================================
+   GRILLE
+===================================== */
+
+.pokemon-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 22px;
+}
+
+
+/* =====================================
+   CARTES POKÉMON
+===================================== */
+
+.pokemon-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 215px;
+    padding: 14px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(226, 248, 255, 0.96),
+        rgba(166, 220, 248, 0.92)
+    );
+
+    border: 1px solid rgba(47, 83, 112, 0.55);
+    border-radius: 18px;
+
+    box-shadow:
+        0 4px 10px rgba(31, 77, 112, 0.12),
+        inset 0 1px 2px rgba(255, 255, 255, 0.9);
+
+    transition:
+        transform 0.25s ease,
+        box-shadow 0.25s ease,
+        border-color 0.25s ease,
+        background 0.3s ease;
+}
+
+.pokemon-card:hover {
+    transform: translateY(-7px);
+
+    border-color: #174b7c;
+
+    box-shadow:
+        0 0 12px rgba(16, 72, 132, 0.55),
+        0 0 28px rgba(29, 105, 180, 0.35),
+        0 10px 20px rgba(13, 47, 83, 0.2),
+        inset 0 1px 3px rgba(255, 255, 255, 0.95);
+}
+
+
+/* =====================================
+   NUMÉRO
+===================================== */
+
+.pokemon-id {
+    align-self: flex-start;
+    margin: 0;
+
+    color: #456681;
+    font-size: 0.9rem;
+    font-weight: 800;
+}
+
+
+/* =====================================
+   IMAGE
+===================================== */
+
+.pokemon-image {
+    width: 100%;
+    max-width: 140px;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+
+    filter: drop-shadow(0 3px 3px rgba(20, 55, 80, 0.12));
+
+    transition: transform 0.25s ease;
+}
+
+.pokemon-card:hover .pokemon-image {
+    transform: scale(1.09);
+}
+
+
+/* =====================================
+   NOM
+===================================== */
+
+.pokemon-name {
+    margin: 8px 0 0;
+
+    color: #102e4a;
+    font-size: 1rem;
+    font-weight: 700;
+    text-align: center;
+    text-transform: capitalize;
+}
+
+
+/* =====================================
+   POKÉBALL
+===================================== */
+
+.pokeball-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 2;
+
+    width: 38px;
+    height: 38px;
+    padding: 0;
+
+    border: 3px solid #303b45;
+    border-radius: 50%;
+
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #ffffff 44%,
+        #303b45 44%,
+        #303b45 56%,
+        #ffffff 56%,
+        #ffffff 100%
+    );
+
+    cursor: pointer;
+
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.25s ease,
+        border-color 0.3s ease;
+}
+
+.pokeball-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+
+    width: 13px;
+    height: 13px;
+
+    transform: translate(-50%, -50%);
+
+    background: #ffffff;
+    border: 3px solid #303b45;
+    border-radius: 50%;
+}
+
+.pokeball-button.collected {
+    background: linear-gradient(
+        to bottom,
+        #ef4444 0%,
+        #ef4444 44%,
+        #303b45 44%,
+        #303b45 56%,
+        #ffffff 56%,
+        #ffffff 100%
+    );
+
+    transform: rotate(360deg);
+}
+
+.pokeball-button:hover {
+    box-shadow: 0 0 10px rgba(20, 70, 120, 0.5);
+}
+
+
+/* =====================================
+   RECHERCHE
+===================================== */
+
+.pokemon-search {
+    display: block;
+
+    width: 100%;
+    max-width: 470px;
+
+    margin: 0 auto 18px;
+    padding: 13px 17px;
+
+    border: 2px solid #719bb9;
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    color: #173650;
+    font-size: 1rem;
+
+    outline: none;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.pokemon-search:focus {
+    border-color: #1764a0;
+    box-shadow: 0 0 0 4px rgba(23, 100, 160, 0.16);
+}
+
+.pokemon-search::placeholder {
+    color: #7892a7;
+}
+
+
+/* =====================================
+   FILTRE RÉGIONAL
+===================================== */
+
+.region-filter {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    margin: 15px auto;
+    color: #244b6b;
+    font-weight: 700;
+}
+
+.region-filter select {
+    padding: 8px 12px;
+
+    border: 1px solid #719bb9;
+    border-radius: 9px;
+
+    background: #ffffff;
+    color: #173650;
+
+    cursor: pointer;
+}
+
+
+/* =====================================
+   COMPTEUR ET CHARGEMENT
+===================================== */
+
+.collection-counter,
+.loading-message {
+    text-align: center;
+    color: #315a7a;
+    margin: 12px 0 20px;
+    font-weight: 600;
+}
+
+
+/* =====================================
+   MODE SHINY : AMBIANCE SOMBRE
+===================================== */
+
+.pokedex-container.shiny-mode {
+    color: #e7f2ff;
+}
+
+.pokedex-container.shiny-mode .pokedex-title {
+    color: #ffffff;
+    text-shadow: 0 0 14px rgba(36, 137, 255, 0.5);
+}
+
+
+/* Switch */
+
+.pokedex-container.shiny-mode .mode-switch-container {
+    color: #91bde8;
+}
+
+.pokedex-container.shiny-mode .mode-switch-container .active-mode {
+    color: #58aaff;
+}
+
+.pokedex-container.shiny-mode .mode-switch {
+    border-color: #238bff;
+}
+
+
+/* Cartes */
+
+.pokedex-container.shiny-mode .pokemon-card {
+    background: linear-gradient(
+        145deg,
+        #202833,
+        #101722
+    );
+
+    border: 1px solid #1765a8;
+
+    box-shadow:
+        0 4px 12px rgba(0, 0, 0, 0.45),
+        inset 0 1px 2px rgba(75, 153, 230, 0.12);
+}
+
+.pokedex-container.shiny-mode .pokemon-card:hover {
+    border-color: #42a5ff;
+
+    box-shadow:
+        0 0 12px rgba(29, 132, 255, 0.55),
+        0 0 28px rgba(29, 132, 255, 0.3),
+        0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Numéros et noms */
+
+.pokedex-container.shiny-mode .pokemon-id {
+    color: #83b9e8;
+}
+
+.pokedex-container.shiny-mode .pokemon-name {
+    color: #e6f3ff;
+}
+
+
+/* Pokéball : contours bleus */
+
+.pokedex-container.shiny-mode .pokeball-button {
+    border-color: #238bff;
+
+    background: linear-gradient(
+        to bottom,
+        #ffffff 0%,
+        #ffffff 44%,
+        #238bff 44%,
+        #238bff 56%,
+        #ffffff 56%,
+        #ffffff 100%
+    );
+}
+
+.pokedex-container.shiny-mode .pokeball-center {
+    border-color: #238bff;
+}
+
+.pokedex-container.shiny-mode .pokeball-button.collected {
+    background: linear-gradient(
+        to bottom,
+        #ef4444 0%,
+        #ef4444 44%,
+        #238bff 44%,
+        #238bff 56%,
+        #ffffff 56%,
+        #ffffff 100%
+    );
+}
+
+
+/* Recherche */
+
+.pokedex-container.shiny-mode .pokemon-search {
+    background: #172332;
+    color: #ffffff;
+    border-color: #1765a8;
+}
+
+.pokedex-container.shiny-mode .pokemon-search::placeholder {
+    color: #8ba9c4;
+}
+
+.pokedex-container.shiny-mode .pokemon-search:focus {
+    border-color: #42a5ff;
+    box-shadow: 0 0 0 4px rgba(35, 139, 255, 0.2);
+}
+
+
+/* Filtre */
+
+.pokedex-container.shiny-mode .region-filter {
+    color: #b7d9f7;
+}
+
+.pokedex-container.shiny-mode .region-filter select {
+    background: #172332;
+    color: #ffffff;
+    border-color: #238bff;
+}
+
+
+/* Compteur */
+
+.pokedex-container.shiny-mode .collection-counter,
+.pokedex-container.shiny-mode .loading-message {
+    color: #a9d4ff;
+}
+
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media (max-width: 1000px) {
+    .pokemon-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .pokemon-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 550px) {
+
+    .pokemon-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 13px;
+    }
+
+    .pokedex-container {
+        padding: 24px 12px 40px;
+    }
+
+    .pokedex-title {
+        font-size: 2rem;
+    }
+
+    .pokemon-card {
+        min-height: 185px;
+        padding: 10px;
+    }
+
+    .pokemon-image {
+        max-width: 115px;
+    }
+
+}
+
+
+/* =====================================
+   ACCESSIBILITÉ
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pokemon-card,
+    .pokemon-image,
+    .pokeball-button,
+    .mode-switch,
+    .mode-switch-circle {
+        transition: none;
+    }
+
+    .pokemon-card:hover,
+    .pokemon-card:hover .pokemon-image {
+        transform: none;
+    }
+
+}
